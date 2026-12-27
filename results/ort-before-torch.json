@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "torch": null,
+      "onnx": "1.19.1",
+      "onnxruntime": null,
+      "onnxruntime-gpu": "1.23.2"
+    },
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": "12.0",
+      "driver": "616.56",
+      "total_MiB": 8151,
+      "free_MiB": 7168
+    },
+    "nvcc_on_path": false
+  },
+  "results": [
+    {
+      "adapter": "onnxruntime",
+      "requested": "cuda",
+      "status": "cpu_fallback",
+      "execution": {
+        "device": "cpu",
+        "matmul_provider": "CPUExecutionProvider"
+      },
+      "accuracy": {
+        "shape": [
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "passed": true,
+        "max_abs": 1.0981258435904806e-06,
+        "rmse": 2.0621301550831124e-07
+      }
+    }
+  ],
+  "stage": "baseline",
+  "op": "MatMul",
+  "dtype": "float32",
+  "mkn": [
+    32,
+    512,
+    256
+  ],
+  "seed": 120,
+  "reference": "numpy.float64"
+}

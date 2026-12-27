@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "torch": "2.9.1+cu128",
+      "onnx": "1.19.1",
+      "onnxruntime": null,
+      "onnxruntime-gpu": "1.23.2"
+    },
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": "12.0",
+      "driver": "616.56",
+      "total_MiB": 8151,
+      "free_MiB": 7165
+    },
+    "nvcc_on_path": false
+  },
+  "results": [
+    {
+      "adapter": "torch",
+      "requested": "cuda",
+      "status": "passed",
+      "execution": {
+        "device": "cuda",
+        "tensor": "cuda:0",
+        "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "capability": [
+          12,
+          0
+        ],
+        "runtime_build": "12.8",
+        "cudnn": 91002
+      },
+      "accuracy": {
+        "shape": [
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "passed": true,
+        "max_abs": 8.84770333442475e-07,
+        "rmse": 1.5481722942987355e-07
+      },
+      "timing": {
+        "unit": "us",
+        "scope": "host_input_to_host_output",
+        "warmup": 5,
+        "samples": [
+          244.8,
+          237.9,
+          237.9,
+          231.8,
+          323.0,
+          327.0,
+          238.7,
+          360.6,
+          318.5,
+          237.9,
+          233.6,
+          361.8,
+          235.4,
+          237.4,
+          238.6,
+          239.9,
+          245.9,
+          239.7,
+          416.3,
+          350.8
+        ],
+        "median": 239.8,
+        "p90": 360.72
+      }
+    },
+    {
+      "adapter": "onnxruntime",
+      "requested": "cuda",
+      "status": "passed",
+      "execution": {
+        "device": "cuda",
+        "matmul_provider": "CUDAExecutionProvider"
+      },
+      "accuracy": {
+        "shape": [
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "passed": true,
+        "max_abs": 8.84770333442475e-07,
+        "rmse": 1.5481722942987355e-07
+      },
+      "timing": {
+        "unit": "us",
+        "scope": "host_input_to_host_output",
+        "warmup": 5,
+        "samples": [
+          151.9,
+          144.3,
+          144.8,
+          145.5,
+          144.6,
+          154.2,
+          147.4,
+          141.7,
+          141.6,
+          140.5,
+          164.5,
+          150.9,
+          148.8,
+          148.0,
+          153.5,
+          159.4,
+          149.0,
+          158.9,
+          155.5,
+          149.8
+        ],
+        "median": 148.9,
+        "p90": 158.95000000000002
+      }
+    }
+  ],
+  "stage": "baseline",
+  "op": "MatMul",
+  "dtype": "float32",
+  "mkn": [
+    32,
+    512,
+    256
+  ],
+  "seed": 120,
+  "reference": "numpy.float64"
+}

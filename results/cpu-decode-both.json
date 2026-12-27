@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "torch": "2.9.1+cu128",
+      "onnx": "1.19.1",
+      "onnxruntime": null,
+      "onnxruntime-gpu": "1.23.2"
+    },
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": "12.0",
+      "driver": "616.56",
+      "total_MiB": 8151,
+      "free_MiB": 7166
+    },
+    "nvcc_on_path": false
+  },
+  "results": [
+    {
+      "adapter": "torch",
+      "requested": "cpu",
+      "status": "passed",
+      "execution": {
+        "device": "cpu",
+        "tensor": "cpu"
+      },
+      "accuracy": {
+        "shape": [
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "passed": true,
+        "max_abs": 1.198928719414738e-06,
+        "rmse": 3.5987846550359926e-07
+      },
+      "timing": {
+        "unit": "us",
+        "scope": "host_input_to_host_output",
+        "warmup": 5,
+        "samples": [
+          17.8,
+          18.0,
+          17.8,
+          16.9,
+          77.0,
+          21.5,
+          17.4,
+          16.8,
+          17.3,
+          16.7,
+          17.2,
+          17.3,
+          16.4,
+          16.5,
+          16.8,
+          16.6,
+          23.1,
+          17.9,
+          16.5,
+          16.4
+        ],
+        "median": 17.25,
+        "p90": 21.660000000000004
+      }
+    },
+    {
+      "adapter": "onnxruntime",
+      "requested": "cpu",
+      "status": "passed",
+      "execution": {
+        "device": "cpu",
+        "matmul_provider": "CPUExecutionProvider"
+      },
+      "accuracy": {
+        "shape": [
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "passed": true,
+        "max_abs": 6.223475592648242e-07,
+        "rmse": 1.7343919846902281e-07
+      },
+      "timing": {
+        "unit": "us",
+        "scope": "host_input_to_host_output",
+        "warmup": 5,
+        "samples": [
+          15.1,
+          14.3,
+          14.5,
+          14.4,
+          14.3,
+          14.3,
+          14.2,
+          14.0,
+          15.0,
+          14.3,
+          14.3,
+          14.0,
+          14.3,
+          14.2,
+          13.9,
+          13.9,
+          13.7,
+          13.5,
+          13.4,
+          13.6
+        ],
+        "median": 14.25,
+        "p90": 14.55
+      }
+    }
+  ],
+  "stage": "baseline",
+  "op": "MatMul",
+  "dtype": "float32",
+  "mkn": [
+    1,
+    512,
+    256
+  ],
+  "seed": 120,
+  "reference": "numpy.float64"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": null,
+      "onnx": "1.24.0",
+      "onnxruntime": "1.32.0",
+      "onnxruntime-gpu": null
+    },
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "capability": "12.0",
+      "driver": "616.56",
+      "total_MiB": 8151,
+      "free_MiB": 7169
+    },
+    "nvcc_on_path": false
+  },
+  "results": [
+    {
+      "adapter": "torch",
+      "requested": "cuda",
+      "status": "missing_dependency",
+      "module": "torch"
+    },
+    {
+      "adapter": "onnxruntime",
+      "requested": "cuda",
+      "status": "unverified",
+      "reason": "CUDA EP unavailable. Check onnxruntime-gpu installation."
+    }
+  ],
+  "stage": "baseline",
+  "op": "MatMul",
+  "dtype": "float32",
+  "mkn": [
+    32,
+    512,
+    256
+  ],
+  "seed": 120,
+  "reference": "numpy.float64"
+}
